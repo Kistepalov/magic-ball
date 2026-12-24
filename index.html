@@ -13,16 +13,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    /* Глубокий космический фон, чтобы шар красиво светился внутри рамки Holst */
-    background: radial-gradient(circle at center, #1a0b2e 0%, #090312 100%);
+    background: radial-gradient(circle at center, #1b0933 0%, #070210 100%);
     overflow: hidden;
-    font-family: 'Georgia', serif;
   }
 
   .stage {
     position: relative;
-    width: 300px;
-    height: 330px;
+    width: 310px;
+    height: 340px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -30,48 +28,56 @@
     cursor: pointer;
   }
 
-  /* Внешнее фиолетовое свечение вокруг шара */
+  /* Многослойное неоновое свечение вокруг шара */
   .aura {
     position: absolute;
-    top: 15px;
-    width: 250px;
-    height: 250px;
+    top: 12px;
+    width: 265px;
+    height: 265px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, rgba(107, 33, 168, 0.15) 55%, transparent 75%);
-    filter: blur(14px);
-    animation: pulseAura 4s ease-in-out infinite alternate;
+    background: conic-gradient(
+      from 0deg,
+      rgba(168, 85, 247, 0.5),
+      rgba(236, 72, 153, 0.45),
+      rgba(56, 189, 248, 0.45),
+      rgba(139, 92, 246, 0.5),
+      rgba(168, 85, 247, 0.5)
+    );
+    filter: blur(22px);
+    animation: rotateAura 10s linear infinite, pulseAura 3.5s ease-in-out infinite alternate;
     pointer-events: none;
-    transition: transform 0.5s ease, opacity 0.5s ease;
+    transition: transform 0.4s ease, filter 0.4s ease;
   }
 
   .stage:hover .aura {
     transform: scale(1.08);
+    filter: blur(20px) brightness(1.2);
   }
 
   .stage.active .aura {
     transform: scale(1.22);
-    background: radial-gradient(circle, rgba(216, 180, 254, 0.7) 0%, rgba(147, 51, 234, 0.3) 60%, transparent 80%);
+    filter: blur(24px) brightness(1.55);
   }
 
-  /* Сам стеклянный шар */
+  /* Стеклянный шар */
   .orb-container {
     position: relative;
-    width: 230px;
-    height: 230px;
+    width: 240px;
+    height: 240px;
     border-radius: 50%;
     overflow: hidden;
     box-shadow:
-      inset 0 0 35px rgba(192, 132, 252, 0.75),
-      inset 15px 15px 40px rgba(255, 255, 255, 0.25),
-      inset -15px -20px 45px rgba(46, 16, 101, 0.95),
-      0 0 35px rgba(147, 51, 234, 0.65);
-    border: 1.5px solid rgba(233, 213, 255, 0.35);
+      inset 0 0 38px rgba(216, 180, 254, 0.8),
+      inset 16px 16px 42px rgba(255, 255, 255, 0.28),
+      inset -18px -22px 48px rgba(24, 6, 56, 0.96),
+      0 0 40px rgba(168, 85, 247, 0.75);
+    border: 1.5px solid rgba(243, 232, 255, 0.45);
     z-index: 2;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .stage:active .orb-container {
-    transform: scale(0.96);
+    transform: scale(0.95);
   }
 
   canvas {
@@ -80,87 +86,65 @@
     height: 100%;
   }
 
-  /* Стеклянный блик сверху */
+  /* Стеклянный блик */
   .glass-highlight {
     position: absolute;
     top: 10px;
     left: 28px;
-    width: 110px;
-    height: 55px;
+    width: 115px;
+    height: 56px;
     border-radius: 50%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%);
     transform: rotate(-28deg);
     pointer-events: none;
     z-index: 4;
   }
 
-  /* Текст предсказания внутри тумана */
-  .prediction-text {
-    position: absolute;
-    inset: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #f3e8ff;
-    font-size: 16px;
-    line-height: 1.35;
-    letter-spacing: 0.4px;
-    text-shadow: 0 0 10px #d8b4fe, 0 0 20px #9333ea;
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    z-index: 3;
-    pointer-events: none;
-    padding: 10px;
-  }
-
-  .prediction-text.visible {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  /* Подставка под шар */
+  /* Подставка */
   .pedestal {
     position: relative;
     margin-top: -18px;
-    width: 140px;
+    width: 146px;
     height: 36px;
     z-index: 1;
   }
 
   .pedestal-top {
-    width: 116px;
+    width: 120px;
     height: 14px;
     margin: 0 auto;
-    background: linear-gradient(90deg, #2e1065, #7e22ce, #c084fc, #6b21a8, #1e1b4b);
+    background: linear-gradient(90deg, #2e1065, #9333ea, #e879f9, #6b21a8, #1e1b4b);
     border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
   }
 
   .pedestal-base {
-    width: 140px;
+    width: 146px;
     height: 24px;
     margin-top: -6px;
-    background: linear-gradient(180deg, #3b0764 0%, #1e1b4b 60%, #090312 100%);
+    background: linear-gradient(180deg, #4c1d95 0%, #1e1b4b 60%, #070210 100%);
     border-radius: 12px 12px 24px 24px;
-    border-top: 1px solid rgba(216, 180, 254, 0.4);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9);
+    border-top: 1px solid rgba(232, 121, 249, 0.45);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.95);
+  }
+
+  @keyframes rotateAura {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   @keyframes pulseAura {
-    0% { opacity: 0.75; transform: scale(0.96); }
-    100% { opacity: 1; transform: scale(1.04); }
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
   }
 </style>
 </head>
 <body>
 
-  <div class="stage" id="magicOrb" title="Нажми, чтобы узнать предсказание">
+  <div class="stage" id="magicOrb" title="Коснись магического шара">
     <div class="aura"></div>
     <div class="orb-container">
-      <canvas id="orbCanvas" width="230" height="230"></canvas>
-      <div class="prediction-text" id="predictionText">Коснись шара...</div>
+      <canvas id="orbCanvas" width="240" height="240"></canvas>
       <div class="glass-highlight"></div>
     </div>
     <div class="pedestal">
@@ -173,152 +157,171 @@
     const canvas = document.getElementById('orbCanvas');
     const ctx = canvas.getContext('2d');
     const orbEl = document.getElementById('magicOrb');
-    const textEl = document.getElementById('predictionText');
 
-    // Список предсказаний (можете вписать свои!)
-    const predictions = [
-      "Звёзды говорят:\nОпределённо да ✨",
-      "Туман рассеивается...\nУдача на твоей стороне",
-      "Время действовать\nпрямо сейчас 🔮",
-      "Ответ скрыт,\nспроси чуть позже",
-      "Тебя ждёт\nприятный сюрприз 🌙",
-      "Доверься своей\nинтуиции",
-      "Путь открыт,\nсомнения напрасны",
-      "Судьба готовит\nнеожиданный поворот"
-    ];
-
-    let swirlBoost = 0; // Ускорение вихря при клике
+    let energy = 0; // Уровень энергии вихря (0..1.5)
     let time = 0;
 
-    // 1. Клубы переливающегося фиолетового тумана
-    const fogBlobs = Array.from({ length: 7 }, (_, i) => ({
-      angle: (Math.PI * 2 / 7) * i,
-      radius: 25 + Math.random() * 45,
-      size: 65 + Math.random() * 45,
-      speed: (0.006 + Math.random() * 0.008) * (i % 2 === 0 ? 1 : -1),
-      hue: 265 + Math.random() * 35 // Фиолетово-пурпурные оттенки
+    // 1. Плотные разноцветные облака тумана (фиолетовый, фуксия, бирюзовый, индиго)
+    const fogHues =;
+    const fogBlobs = fogHues.map((hue, i) => ({
+      angle: (Math.PI * 2 / fogHues.length) * i,
+      radius: 15 + (i % 4) * 16,
+      size: 60 + (i % 3) * 28,
+      speed: (0.008 + (i % 5) * 0.003) * (i % 2 === 0 ? 1 : -1),
+      baseHue: hue,
+      pulseOffset: i * 0.9
     }));
 
-    // 2. Звёздная пыль
-    const stars = Array.from({ length: 65 }, () => ({
-      x: Math.random() * 230,
-      y: Math.random() * 230,
-      r: 0.6 + Math.random() * 1.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -0.15 - Math.random() * 0.35,
+    // 2. Спиральные потоки-вихри внутри шара
+    const vortexStreams = Array.from({ length: 18 }, (_, i) => ({
+      angle: (Math.PI * 2 / 18) * i,
+      dist: 18 + Math.random() * 82,
+      speed: 0.015 + Math.random() * 0.02,
+      hue: [280, 315, 190, 260, 335][i % 5],
+      length: 0.5 + Math.random() * 0.8,
+      width: 2 + Math.random() * 3.5
+    }));
+
+    // 3. Звёздная пыль (110 мерцающих частиц)
+    const stars = Array.from({ length: 110 }, () => ({
+      x: Math.random() * 240,
+      y: Math.random() * 240,
+      r: 0.5 + Math.random() * 1.9,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.15 - Math.random() * 0.4,
       phase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.03 + Math.random() * 0.05
+      twinkleSpeed: 0.03 + Math.random() * 0.06,
+      color: ['#ffffff', '#f5d0fe', '#bae6fd', '#e9d5ff', '#fbcfe8'][Math.floor(Math.random() * 5)]
     }));
 
     function animate() {
-      time += 0.02;
-      swirlBoost *= 0.96; // Плавное затухание вихря после клика
+      time += 0.025;
+      energy *= 0.965; // Плавное затухание всплеска после касания
 
-      // Глубокая фиолетовая основа шара
-      const bgGrad = ctx.createRadialGradient(115, 115, 10, 115, 115, 115);
-      bgGrad.addColorStop(0, '#3b0764');
-      bgGrad.addColorStop(0.65, '#1e0636');
-      bgGrad.addColorStop(1, '#090114');
+      // Глубокая основа шара
+      const bgGrad = ctx.createRadialGradient(120, 120, 8, 120, 120, 120);
+      bgGrad.addColorStop(0, '#4c1d95');
+      bgGrad.addColorStop(0.55, '#240747');
+      bgGrad.addColorStop(1, '#090117');
       ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 230, 230);
+      ctx.fillRect(0, 0, 240, 240);
 
-      // Рисуем переливающийся туман (режим наложения screen для свечения)
       ctx.globalCompositeOperation = 'screen';
-      fogBlobs.forEach((b, idx) => {
-        b.angle += b.speed * (1 + swirlBoost * 8);
-        const currentHue = b.hue + Math.sin(time + idx) * 18;
-        const x = 115 + Math.cos(b.angle) * (b.radius * (1 - swirlBoost * 0.3));
-        const y = 115 + Math.sin(b.angle) * (b.radius * (1 - swirlBoost * 0.3));
 
-        const grad = ctx.createRadialGradient(x, y, 5, x, y, b.size);
-        grad.addColorStop(0, `hsla(${currentHue}, 90%, 65%, ${0.28 + swirlBoost * 0.15})`);
-        grad.addColorStop(0.5, `hsla(${currentHue + 15}, 80%, 45%, 0.12)`);
-        grad.addColorStop(1, 'hsla(270, 80%, 20%, 0)');
+      // Рисуем густой переливающийся туман
+      fogBlobs.forEach((b, idx) => {
+        b.angle += b.speed * (1 + energy * 7);
+        const shiftHue = b.baseHue + Math.sin(time + b.pulseOffset) * 24;
+        const currentRadius = b.radius * (1 - Math.min(energy, 1) * 0.25);
+        const x = 120 + Math.cos(b.angle) * currentRadius;
+        const y = 120 + Math.sin(b.angle) * currentRadius;
+        const size = b.size + Math.sin(time * 1.5 + idx) * 8 + energy * 14;
+
+        const grad = ctx.createRadialGradient(x, y, 4, x, y, size);
+        grad.addColorStop(0, `hsla(${shiftHue}, 95%, 64%, ${0.24 + energy * 0.14})`);
+        grad.addColorStop(0.5, `hsla(${shiftHue + 20}, 85%, 48%, ${0.12 + energy * 0.07})`);
+        grad.addColorStop(1, `hsla(${shiftHue}, 80%, 20%, 0)`);
 
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(x, y, b.size, 0, Math.PI * 2);
+        ctx.arc(x, y, size, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Рисуем мерцающую звёздную пыль
+      // Рисуем светящиеся вихревые дуги внутри тумана
+      vortexStreams.forEach((v, idx) => {
+        v.angle += v.speed * (1 + energy * 6);
+        const dynamicHue = v.hue + Math.sin(time * 1.2 + idx) * 25;
+        const r = v.dist + Math.sin(time * 2 + idx) * 5;
+
+        ctx.strokeStyle = `hsla(${dynamicHue}, 100%, 72%, ${0.14 + energy * 0.25})`;
+        ctx.lineWidth = v.width + energy * 1.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(120, 120, r, v.angle, v.angle + v.length + energy * 0.5);
+        ctx.stroke();
+      });
+
+      // Центральное энергетическое ядро при касании
+      if (energy > 0.02) {
+        const coreGrad = ctx.createRadialGradient(120, 120, 2, 120, 120, 85 * energy);
+        coreGrad.addColorStop(0, `rgba(255, 255, 255, ${0.45 * energy})`);
+        coreGrad.addColorStop(0.4, `rgba(232, 121, 249, ${0.3 * energy})`);
+        coreGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(120, 120, 85 * energy, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Звёздная пыль
       stars.forEach(s => {
-        // Закручивание пылинок к центру при клике
-        const dx = s.x - 115;
-        const dy = s.y - 115;
-        const rot = swirlBoost * 0.08;
-        s.x = 115 + dx * Math.cos(rot) - dy * Math.sin(rot) + s.vx;
-        s.y = 115 + dx * Math.sin(rot) + dy * Math.cos(rot) + s.vy;
+        const dx = s.x - 120;
+        const dy = s.y - 120;
+        const rot = 0.006 + energy * 0.075; // Постоянное лёгкое кружение + сильный вихрь при клике
+        s.x = 120 + dx * Math.cos(rot) - dy * Math.sin(rot) + s.vx * (1 - energy * 0.5);
+        s.y = 120 + dx * Math.sin(rot) + dy * Math.cos(rot) + s.vy * (1 - energy * 0.5);
 
-        if (s.y < 0) s.y = 230;
-        if (s.x < 0) s.x = 230;
-        if (s.x > 230) s.x = 0;
+        if (s.y < 0) s.y = 240;
+        if (s.x < 0) s.x = 240;
+        if (s.x > 240) s.x = 0;
 
-        s.phase += s.twinkleSpeed * (1 + swirlBoost * 4);
+        s.phase += s.twinkleSpeed * (1 + energy * 4);
         const alpha = 0.25 + (Math.sin(s.phase) + 1) * 0.37;
 
-        ctx.fillStyle = `rgba(245, 225, 255, ${alpha})`;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, alpha + energy * 0.35);
+        ctx.fillStyle = s.color;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * (1 + swirlBoost * 0.5), 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r * (1 + energy * 0.45), 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       });
 
       ctx.globalCompositeOperation = 'source-over';
       requestAnimationFrame(animate);
     }
 
-    // Показываем стартовую подсказку через секунду
-    setTimeout(() => textEl.classList.add('visible'), 500);
     animate();
 
-    // 3. Мистический переливающийся звук (Web Audio API)
+    // 4. Мистический переливающийся звук при касании
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     let audioCtx;
 
-    function playMagicChime() {
+    function playMysticTouch() {
       if (!audioCtx) audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') audioCtx.resume();
 
       const now = audioCtx.currentTime;
-      // Волшебный лидийский перелив (ноты с эффектом мерцания)
-      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+      // Переливающийся арпеджио-аккорд (стеклянный эфирный перезвон)
+      const notes = [587.33, 739.99, 880.00, 1108.73, 1318.51, 1760.00];
 
       notes.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const startTime = now + i * 0.065;
+        const startTime = now + i * 0.055;
 
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, startTime);
+        // Лёгкое «плавание» частоты для эффекта магии
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.008, startTime + 1.6);
 
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.14 / (1 + i * 0.15), startTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.8);
+        gain.gain.linearRampToValueAtTime(0.13 / (1 + i * 0.14), startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.9);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(startTime);
-        osc.stop(startTime + 1.8);
+        osc.stop(startTime + 1.9);
       });
     }
 
-    // Обработка нажатия на шар
-    let hideTimeout;
-    orbEl.addEventListener('click', () => {
-      swirlBoost = 1.0;
-      playMagicChime();
+    // Реакция на клик/касание
+    let activeTimeout;
+    function triggerOrb() {
+      energy = 1.25;
+      playMysticTouch();
 
       orbEl.classList.add('active');
-      textEl.classList.remove('visible');
-
-      clearTimeout(hideTimeout);
-      hideTimeout = setTimeout(() => {
-        const randomText = predictions[Math.floor(Math.random() * predictions.length)];
-        textEl.innerText = randomText;
-        textEl.classList.add('visible');
-        orbEl.classList.remove('active');
-      }, 650);
-    });
-  </script>
-</body>
-</html>
+      clearTimeout(activeTimeout);
